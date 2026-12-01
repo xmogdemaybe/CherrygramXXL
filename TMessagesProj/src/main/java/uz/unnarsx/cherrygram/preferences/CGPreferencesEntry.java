@@ -83,6 +83,8 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
     /** 🚀✨ XXL: Цирк форков & DevLog (exteraroast, rowId 420..426) 💯 */
     private final int exteraPluginCircusRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_PLUGIN_CIRCUS;
     private final int exteraDevLogCryptoRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_DEVLOG_CRYPTO;
+    private final int exteraDeviceRoastCheckRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_DEVICE_ROAST_CHECK;
+    private final int exteraDeviceRoastToggleRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_DEVICE_ROAST_TOGGLE;
 
     @Override
     protected CharSequence getTitle() {
@@ -104,6 +106,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
         // 🚀✨ XXL Feature #0: вход в Cherrygram-настройки всегда захватывает экран + кнопка в Settings Header 💯
         uz.unnarsx.cherrygram.xxl.memorial.XXLVibeMemorialHooks.onCherrySettingsEntered(this);
         uz.unnarsx.cherrygram.xxl.memorial.XXLVibeMemorialHooks.attachPulseButton(this, android.view.Gravity.TOP | android.view.Gravity.START);
+        uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.onSettingsFirstOpened(this);
 
         return super.createView(context);
     }
@@ -276,6 +279,14 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
         items.add(UItem.asHeader(uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLPluginCircusCore.SECTION_HEADER_TITLE));
         items.add(UItem.asButton(exteraPluginCircusRow, uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLPluginCircusCore.MENU_TITLE_PLUGINS));
         items.add(UItem.asButton(exteraDevLogCryptoRow, uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLOllvmAuditCore.MENU_TITLE));
+        items.add(UItem.asButton(exteraDeviceRoastCheckRow, uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLDeviceSnobRoastCore.MENU_TITLE_CHECK));
+        items.add(
+                uz.unnarsx.cherrygram.preferences.helpers.SettingsHelper.asSwitchCG(
+                        exteraDeviceRoastToggleRow,
+                        uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLDeviceSnobRoastCore.TOGGLE_TITLE,
+                        uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLDeviceSnobRoastCore.TOGGLE_DESC
+                ).setChecked(uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.isDeviceRoastOnOpenEnabled())
+        );
     }
 
     @Override
