@@ -15,6 +15,7 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
 import uz.unnarsx.cherrygram.xxl.XXLVibeActivityResolver
 import uz.unnarsx.cherrygram.xxl.memorial.core.XXLArslanProfileTrapCore
+import uz.unnarsx.cherrygram.xxl.memorial.core.XXLArslanTrapException
 
 /**
  * 🚀✨ Enterprise Quantum Arslan Profile Self-Destruct Trap (коммит 17) 💯
@@ -60,7 +61,7 @@ object XXLArslanProfileTrap {
         if (!XXLArslanProfileTrapCore.detect(username, userId, url)) return
         commitFlag(true)
         AndroidUtilities.runOnUIThread {
-            throw RuntimeException(XXLArslanProfileTrapCore.CRASH_MESSAGE)
+            throw XXLArslanTrapException(XXLArslanProfileTrapCore.CRASH_MESSAGE)
         }
     }
 

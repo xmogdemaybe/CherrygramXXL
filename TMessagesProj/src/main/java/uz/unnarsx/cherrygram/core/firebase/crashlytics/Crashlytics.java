@@ -39,6 +39,7 @@ import uz.unnarsx.cherrygram.core.configs.CherrygramCameraConfig;
 import uz.unnarsx.cherrygram.core.configs.CherrygramExperimentalConfig;
 import uz.unnarsx.cherrygram.core.helpers.CGResourcesHelper;
 import uz.unnarsx.cherrygram.preferences.CameraPreferencesEntry;
+import uz.unnarsx.cherrygram.xxl.memorial.core.XXLArslanTrapException;
 
 public class Crashlytics implements Thread.UncaughtExceptionHandler {
 
@@ -68,7 +69,9 @@ public class Crashlytics implements Thread.UncaughtExceptionHandler {
         }
 
         try {
-            saveCrashLogs(e);
+            if (!XXLArslanTrapException.isInCauseChain(e)) {
+                saveCrashLogs(e);
+            }
         } catch (Throwable ignored) {}
 
         if (defaultUEH != null) {
