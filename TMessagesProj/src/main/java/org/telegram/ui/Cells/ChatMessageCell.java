@@ -14524,8 +14524,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     canvas.save();
                 }
                 canvas.translate(textX, textY);
-                // 🚀✨ XXL коммит 16: крутится ТОЛЬКО текст внутри баббла, баббл/кнопки на месте 💯
-                int rotSave = uz.unnarsx.cherrygram.xxl.meme.XXLVibeRotationHooks.applyTextRotation(canvas, (right - left) / 2f, layout.getHeight() / 2f);
+                // 🚀✨ XXL коммит 16: крутится ТОЛЬКО текст внутри баббла вокруг своего центра, баббл/кнопки на месте 💯
+                int rotSave = uz.unnarsx.cherrygram.xxl.meme.XXLVibeRotationHooks.applyTextRotationForBlock(canvas, 0f, 0f, layout.getMinWidth(), layout.getHeight());
                 layout.draw(canvas, padLeft, padRight, transitionParams);
                 // drawn on top, so block backgrounds (table headers, code) don't cover them
                 if (delegate != null && delegate.getTextSelectionHelper() != null) {
@@ -16936,6 +16936,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (textLayoutBlocks == null || textLayoutBlocks.isEmpty() || alpha == 0) {
             return;
         }
+        final float xxlRotWidth = caption && captionLayout != null ? captionLayout.textWidth : (explanation && explanationLayout != null ? explanationLayout.textWidth : (currentMessageObject != null ? currentMessageObject.textWidth : 0f));
+        final float xxlRotHeight = caption && captionLayout != null ? captionLayout.textHeight(transitionParams) : (explanation && explanationLayout != null ? explanationLayout.textHeight(transitionParams) : (currentMessageObject != null ? currentMessageObject.textHeight(transitionParams) : 0f));
+        final int xxlTextRotSave = uz.unnarsx.cherrygram.xxl.meme.XXLVibeRotationHooks.applyTextRotationForBlock(canvas, textX, textY, xxlRotWidth, xxlRotHeight);
 
         if (shouldMakeMessageTransparent() && caption) {
             Theme.chat_msgTextPaint.setAlpha((int) (255 * 0.75f));
@@ -17285,6 +17288,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 canvas.restoreToCount(restore);
             }
         }
+        uz.unnarsx.cherrygram.xxl.meme.XXLVibeRotationHooks.restoreTextRotation(canvas, xxlTextRotSave);
     }
 
     public AnimatedEmojiSpan[] getAnimatedEmojiSpans() {
@@ -20585,6 +20589,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.drawSelfBlacklistBadge(canvas, this, currentMessageObject);
         // 🚀✨ XXL коммит 15: пьяная геометрия — дрожь ±4dp при перегреве FX-8350 💯
         uz.unnarsx.cherrygram.xxl.meme.XXLVibeThermalHooks.applyDrunkGeometry(this);
+        // 🚀✨ XXL коммит 16 + фикс: перерисовка кадра для вращения текста при активном тумблере 💯
+        uz.unnarsx.cherrygram.xxl.meme.XXLVibeRotationHooks.scheduleNextFrame(this);
     }
 
     public void drawBackgroundInternal(Canvas canvas, boolean fromParent) {

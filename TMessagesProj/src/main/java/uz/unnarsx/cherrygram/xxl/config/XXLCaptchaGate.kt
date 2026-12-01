@@ -3,6 +3,7 @@ package uz.unnarsx.cherrygram.xxl.config
 import android.app.Activity
 import android.app.Dialog
 import android.graphics.Color
+import android.os.SystemClock
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
@@ -32,6 +33,7 @@ object XXLCaptchaGate {
             if (activity.isFinishing) return
             if (!XXLVibeConfig.isEnabled(XXLVibeFeature.TEXT_ROTATION)) {
                 XXLVibeConfig.setEnabled(XXLVibeFeature.TEXT_ROTATION, true)
+                Toast.makeText(activity, "🌀 Вращение текста ВКЛЮЧЕНО", Toast.LENGTH_SHORT).show()
                 return
             }
             showCaptcha(activity)
@@ -88,6 +90,8 @@ object XXLCaptchaGate {
                 } else {
                     if (session.submitPhrase(input.text.toString())) {
                         XXLVibeConfig.setEnabled(XXLVibeFeature.TEXT_ROTATION, false)
+                        XXLRotatingTextCore.resetBoost()
+                        Toast.makeText(activity, "🌀 Вращение текста ВЫКЛЮЧЕНО", Toast.LENGTH_SHORT).show()
                         dialog.dismiss()
                     } else {
                         fail(activity, session, challengeView)
@@ -106,7 +110,7 @@ object XXLCaptchaGate {
     private fun fail(activity: Activity, session: XXLCaptchaValidator.Session, challengeView: TextView) {
         try {
             Toast.makeText(activity, "ОШИБКА КАПЧИ! ДОСТУП ЗАПРЕЩЕН", Toast.LENGTH_LONG).show()
-            XXLRotatingTextCore.boost(System.currentTimeMillis())
+            XXLRotatingTextCore.boost(SystemClock.uptimeMillis())
             session.reset((System.currentTimeMillis() % 4).toInt())
             challengeView.text = session.challenge.expression
         } catch (ignored: Throwable) {
