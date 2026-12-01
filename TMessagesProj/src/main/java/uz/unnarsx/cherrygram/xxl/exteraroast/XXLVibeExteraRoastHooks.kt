@@ -99,6 +99,18 @@ object XXLVibeExteraRoastHooks {
                     ).show()
                     true
                 }
+                ROW_HALL_OF_CRITICS -> {
+                    XXLCriticsAndPrDialogs.showHallOfCritics(activity)
+                    true
+                }
+                ROW_AI_THINK_STRIP -> {
+                    XXLCriticsAndPrDialogs.showAiThinkStripTest(activity)
+                    true
+                }
+                ROW_DUMB_PR -> {
+                    XXLCriticsAndPrDialogs.runDumbPrCampaign(activity)
+                    true
+                }
                 else -> false
             }
         } catch (ignored: Throwable) {

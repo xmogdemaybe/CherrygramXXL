@@ -85,6 +85,9 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
     private final int exteraDevLogCryptoRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_DEVLOG_CRYPTO;
     private final int exteraDeviceRoastCheckRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_DEVICE_ROAST_CHECK;
     private final int exteraDeviceRoastToggleRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_DEVICE_ROAST_TOGGLE;
+    private final int exteraHallOfCriticsRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_HALL_OF_CRITICS;
+    private final int exteraAiThinkStripRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_AI_THINK_STRIP;
+    private final int exteraDumbPrRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_DUMB_PR;
 
     @Override
     protected CharSequence getTitle() {
@@ -287,6 +290,10 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                         uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLDeviceSnobRoastCore.TOGGLE_DESC
                 ).setChecked(uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.isDeviceRoastOnOpenEnabled())
         );
+        items.add(UItem.asButton(exteraHallOfCriticsRow, uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLHallOfCriticsCore.MENU_TITLE));
+        items.add(UItem.asButton(exteraAiThinkStripRow, uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLThinkTagRustyJigsawCore.MENU_TITLE));
+        items.add(UItem.asButton(exteraDumbPrRow, uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLDumbPrCampaignCore.MENU_TITLE));
+        items.add(UItem.asShadow(uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLHallOfCriticsCore.SECTION_FOOTER_DISCLAIMER));
     }
 
     @Override
