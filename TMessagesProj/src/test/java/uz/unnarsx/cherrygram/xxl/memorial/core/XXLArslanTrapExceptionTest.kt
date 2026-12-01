@@ -9,7 +9,7 @@ class XXLArslanTrapExceptionTest {
 
     @Test
     fun `прямое исключение XXLArslanTrapException определяется как ловушка`() {
-        val trap = XXLArslanTrapException()
+        val trap: Throwable = XXLArslanTrapException()
         assertTrue(trap is RuntimeException)
         assertTrue(XXLArslanTrapException.isInCauseChain(trap))
     }

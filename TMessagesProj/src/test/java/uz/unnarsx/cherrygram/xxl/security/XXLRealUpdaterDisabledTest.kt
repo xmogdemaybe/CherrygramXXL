@@ -25,11 +25,38 @@ class XXLRealUpdaterDisabledTest {
         error("Не найден корень репозитория (settings.gradle + TMessagesProj)")
     }
 
-    private fun bodyStartingAt(file: File, signatureSnippet: String, chars: Int = 500): String {
+    private fun methodBodyStartingAt(file: File, signatureSnippet: String): String {
         val text = file.readText()
-        val idx = text.indexOf(signatureSnippet)
-        assertTrue("Сигнатура '$signatureSnippet' не найдена в ${file.path}", idx >= 0)
-        return text.substring(idx, minOf(text.length, idx + chars))
+        val sigIdx = text.indexOf(signatureSnippet)
+        assertTrue("Сигнатура '$signatureSnippet' не найдена в ${file.path}", sigIdx >= 0)
+        val openBrace = text.indexOf('{', sigIdx + signatureSnippet.length)
+        assertTrue("Открывающая '{' не найдена для '$signatureSnippet' в ${file.path}", openBrace >= 0)
+
+        var depth = 0
+        var i = openBrace
+        while (i < text.length) {
+            when (text[i]) {
+                '{' -> depth++
+                '}' -> {
+                    depth--
+                    if (depth == 0) {
+                        return text.substring(openBrace, i + 1)
+                    }
+                }
+            }
+            i++
+        }
+        error("Не найдена закрывающая '}' для '$signatureSnippet' в ${file.path}")
+    }
+
+    private fun assertEarlyReturnBefore(body: String, label: String, forbiddenCall: String) {
+        val retIdx = body.indexOf("return;")
+        assertTrue("$label: обязан делать return;", retIdx >= 0)
+        val forbiddenIdx = body.indexOf(forbiddenCall)
+        assertTrue(
+            "$label: '$forbiddenCall' не должен вызываться до return;",
+            forbiddenIdx < 0 || retIdx < forbiddenIdx
+        )
     }
 
     @Test
@@ -37,29 +64,20 @@ class XXLRealUpdaterDisabledTest {
         val root = resolveRepoRoot()
         val launch = File(root, "TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java")
 
-        val checkHead = bodyStartingAt(
+        val checkBody = methodBodyStartingAt(
             launch,
-            "public void checkAppUpdate(boolean force, Browser.Progress progress, boolean updateAlways)",
-            350
+            "public void checkAppUpdate(boolean force, Browser.Progress progress, boolean updateAlways)"
         )
-        val returnIdx = checkHead.indexOf("return;")
-        assertTrue("checkAppUpdate должен делать ранний return;", returnIdx in 1..250)
-        val checkUpdateCallIdx = checkHead.indexOf("checkNewVersionAvailable")
-        assertTrue(
-            "checkNewVersionAvailable не должен вызываться до return;",
-            checkUpdateCallIdx < 0 || returnIdx < checkUpdateCallIdx
-        )
+        assertEarlyReturnBefore(checkBody, "LaunchActivity.checkAppUpdate", "checkNewVersionAvailable")
 
-        val sheetHead = bodyStartingAt(
+        val sheetBody = methodBodyStartingAt(
             launch,
-            "public void showUpdaterBottomSheet(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update)",
-            260
+            "public void showUpdaterBottomSheet(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update)"
         )
-        val sheetReturnIdx = sheetHead.indexOf("return;")
-        val delegateIdx = sheetHead.indexOf("ApplicationLoader.applicationLoaderInstance.showUpdaterBottomSheet")
-        assertTrue(
-            "showUpdaterBottomSheet должен делать ранний return; до делегирования",
-            sheetReturnIdx > 0 && (delegateIdx < 0 || sheetReturnIdx < delegateIdx)
+        assertEarlyReturnBefore(
+            sheetBody,
+            "LaunchActivity.showUpdaterBottomSheet",
+            "ApplicationLoader.applicationLoaderInstance.showUpdaterBottomSheet"
         )
     }
 
@@ -67,24 +85,18 @@ class XXLRealUpdaterDisabledTest {
     fun `UpdateHelper and BaseRemoteHelper short-circuit before hitting Arslan metadata channels`() {
         val root = resolveRepoRoot()
         val updateHelper = File(root, "TMessagesProj/src/main/java/uz/unnarsx/cherrygram/core/updater/UpdateHelper.java")
-        val checkHead = bodyStartingAt(
+        val checkBody = methodBodyStartingAt(
             updateHelper,
-            "public void checkNewVersionAvailable(Delegate delegate, boolean updateAlways)",
-            280
+            "public void checkNewVersionAvailable(Delegate delegate, boolean updateAlways)"
         )
-        val retIdx = checkHead.indexOf("return;")
-        val loadIdx = checkHead.indexOf("load(delegate)")
-        assertTrue("UpdateHelper.checkNewVersionAvailable обязан делать ранний return;", retIdx > 0 && (loadIdx < 0 || retIdx < loadIdx))
+        assertEarlyReturnBefore(checkBody, "UpdateHelper.checkNewVersionAvailable", "load(delegate)")
 
         val baseRemote = File(root, "TMessagesProj/src/main/java/uz/unnarsx/cherrygram/core/updater/BaseRemoteHelper.java")
-        val loadHead = bodyStartingAt(
+        val loadBody = methodBodyStartingAt(
             baseRemote,
-            "private void load(boolean forceRefreshAccessHash, Delegate delegate)",
-            280
+            "private void load(boolean forceRefreshAccessHash, Delegate delegate)"
         )
-        val loadRetIdx = loadHead.indexOf("return;")
-        val searchIdx = loadHead.indexOf("TL_messages_search")
-        assertTrue("BaseRemoteHelper.load обязан делать ранний return;", loadRetIdx > 0 && (searchIdx < 0 || loadRetIdx < searchIdx))
+        assertEarlyReturnBefore(loadBody, "BaseRemoteHelper.load", "TL_messages_search")
     }
 
     @Test
@@ -96,14 +108,11 @@ class XXLRealUpdaterDisabledTest {
         )
         for (rel in paths) {
             val file = File(root, rel)
-            val head = bodyStartingAt(
+            val body = methodBodyStartingAt(
                 file,
-                "public static void showAlert(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update)",
-                240
+                "public static void showAlert(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update)"
             )
-            val retIdx = head.indexOf("return;")
-            val ctorIdx = head.indexOf("new UpdaterBottomSheet(")
-            assertTrue("$rel: showAlert должен делать ранний return;", retIdx > 0 && (ctorIdx < 0 || retIdx < ctorIdx))
+            assertEarlyReturnBefore(body, "$rel showAlert", "new UpdaterBottomSheet(")
         }
     }
 
