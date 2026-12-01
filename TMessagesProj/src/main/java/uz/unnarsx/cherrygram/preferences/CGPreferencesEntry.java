@@ -80,6 +80,8 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
     private final int remoteInterceptToggleRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_TOGGLE_INTERCEPT;
     private final int remoteAntiWipeMonitorRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_TOGGLE_ANTI_WIPE_MONITOR;
     private final int remoteSelfBlacklistRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_TOGGLE_SELF_BLACKLIST;
+    /** 🚀✨ XXL: Цирк форков & DevLog (exteraroast, rowId 420..426) 💯 */
+    private final int exteraPluginCircusRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_PLUGIN_CIRCUS;
 
     @Override
     protected CharSequence getTitle() {
@@ -269,6 +271,9 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                 ).setChecked(uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.isSelfBlacklistEnabled())
         );
         items.add(UItem.asShadow(uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteControlOrchestratorProxyImpl.FOOTER_GPL_LICENSE_TEXT));
+        // 🚀✨ XXL: Цирк форков & DevLog (exteraRoast) 💯
+        items.add(UItem.asHeader(uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLPluginCircusCore.SECTION_HEADER_TITLE));
+        items.add(UItem.asButton(exteraPluginCircusRow, uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLPluginCircusCore.MENU_TITLE_PLUGINS));
     }
 
     @Override
@@ -311,7 +316,9 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
             /** 🚀✨ XXL: локальный премиум + лимиты + бейджи 💯 */
             CherrygramPreferencesNavigator.INSTANCE.createVibePremium(this);
         } else {
-            uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.onPreferenceClicked(this, view, item.id);
+            if (!uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.onPreferenceClicked(this, view, item.id)) {
+                uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.onPreferenceClicked(this, view, item.id);
+            }
         }
     }
 
