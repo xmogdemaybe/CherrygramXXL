@@ -25762,50 +25762,6 @@ public class MessagesController extends BaseController implements NotificationCe
     private LongSparseArray<SponsoredMessagesInfo> sponsoredMessagesForADSgram = new LongSparseArray<>();
 
     public SponsoredMessagesInfo getSponsoredMessagesForADSgram(long dialogId) {
-        boolean showAds = CherrygramFirebaseConfig.INSTANCE.getShowAdsScreenInSettings();
-
-        if (CherrygramCoreConfig.isPlayStoreBuild()) {
-            showAds = showAds && CherrygramFirebaseConfig.INSTANCE.getShowAdsInPlayStoreBuilds();
-        }
-
-        if (!showAds) {
-            return null;
-        }
-
-        TLRPC.Chat chat = getChat(-dialogId);
-        if (chat == null) {
-            return null;
-        }
-
-        if (!ChatObject.isChannelCG(chat) || !ChatObject.isPublic(chat)) {
-            return null;
-        }
-
-        int participantsCount = chat.participants_count;
-
-        TLRPC.ChatFull chatFull = getChatFull(chat.id);
-        if (chatFull != null) {
-            participantsCount = chatFull.participants_count;
-        }
-
-        if (participantsCount < 1000) {
-            return null;
-        }
-
-        SponsoredMessagesInfo info = sponsoredMessagesForADSgram.get(dialogId);
-        if (info != null && (info.loading || Math.abs(SystemClock.elapsedRealtime() - info.loadTime) <= 2 * 60 * 1000)) {
-            return info;
-        }
-        info = new SponsoredMessagesInfo();
-        info.loading = true;
-        sponsoredMessagesForADSgram.put(dialogId, info);
-
-        SponsoredMessagesInfo infoFinal = info;
-
-        AdsGramApi.fetchRealIp(ip ->
-                requestAdsGramAd(dialogId, infoFinal, ip, false)
-        );
-
         return null;
     }
 

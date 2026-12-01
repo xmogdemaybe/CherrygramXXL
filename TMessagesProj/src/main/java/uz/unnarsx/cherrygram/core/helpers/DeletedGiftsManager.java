@@ -9,8 +9,6 @@
 
 package uz.unnarsx.cherrygram.core.helpers;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BaseController;
 import org.telegram.messenger.UserConfig;
@@ -18,10 +16,6 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashSet;
 
@@ -29,7 +23,6 @@ import java.util.Set;
 
 import uz.unnarsx.cherrygram.core.CherrygramLogger;
 import uz.unnarsx.cherrygram.core.configs.CherrygramFirebaseConfig;
-import uz.unnarsx.cherrygram.donates.SSLUtils;
 
 public class DeletedGiftsManager extends BaseController {
 
@@ -52,8 +45,7 @@ public class DeletedGiftsManager extends BaseController {
         return localInstance;
     }
 
-//    private static final String GIFTS_URL = "https://raw.githubusercontent.com/binbash-0/DeletedGifts-Plugin/refs/heads/main/gift_list.json";
-    private static final String GIFTS_URL = CherrygramFirebaseConfig.INSTANCE.getDeletedGiftsConfigURL();
+    private static final String GIFTS_URL = "";
     private static final String STICKER_PACK_NAME = CherrygramFirebaseConfig.INSTANCE.getDeletedGiftsStickerPackName();
     private static final int STICKER_OFFSET = CherrygramFirebaseConfig.INSTANCE.getDeletedGiftsStickerPackOffset(); // 0, 1, 3 и т.д.
 
@@ -130,11 +122,13 @@ public class DeletedGiftsManager extends BaseController {
     }
 
     public ArrayList<TL_stars.StarGift> getDeletedGifts(ArrayList<TL_stars.StarGift> source) {
-        ArrayList<TL_stars.StarGift> result = new ArrayList<>();
-
-        if (source == null || source.isEmpty()) {
-            return result;
+        if (source == null) {
+            return new ArrayList<>();
         }
+        if (deletedGifts.isEmpty() || source.isEmpty()) {
+            return source;
+        }
+        ArrayList<TL_stars.StarGift> result = new ArrayList<>();
 
         TL_stars.TL_starGift donor = null;
         for (TL_stars.StarGift gift : source) {
@@ -230,64 +224,7 @@ public class DeletedGiftsManager extends BaseController {
     }
 
     private void loadGiftListIfNeeded() {
-        if (loaded && System.currentTimeMillis() - lastLoadTime < CACHE_TIME) {
-            return;
-        }
-
-        if (loading) {
-            return;
-        }
-
-        loading = true;
-
-        new Thread(() -> {
-            try {
-                HttpURLConnection connection = SSLUtils.INSTANCE.openSecureConnection(new URL(GIFTS_URL));
-                if (connection == null) return;
-
-                BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-
-                StringBuilder builder = new StringBuilder();
-                String line;
-
-                while ((line = reader.readLine()) != null) {
-                    builder.append(line);
-                }
-
-                reader.close();
-
-                JSONObject json = new JSONObject(builder.toString());
-                JSONArray array = json.getJSONArray("gifts");
-
-                ArrayList<DeletedGift> list = new ArrayList<>();
-
-                for (int i = 0; i < array.length(); i++) {
-                    JSONObject obj = array.getJSONObject(i);
-
-                    DeletedGift gift = new DeletedGift();
-
-                    gift.id = obj.getLong("id");
-                    gift.price = obj.optLong("price", 50);
-                    gift.stickerNumber = obj.optInt("sticker_number", 1);
-                    gift.debugName = obj.optString("debug_name", "");
-
-                    list.add(gift);
-                }
-
-                AndroidUtilities.runOnUIThread(() -> {
-                    deletedGifts.clear();
-                    deletedGifts.addAll(list);
-
-                    loaded = true;
-                    loading = false;
-                    lastLoadTime = System.currentTimeMillis();
-                });
-            } catch (Exception e) {
-                CherrygramLogger.e(e);
-                AndroidUtilities.runOnUIThread(() -> loading = false);
-            }
-
-        }).start();
+        // Сетевая загрузка с серверов Арслана отключена в CherrygramXXL
     }
 
 }

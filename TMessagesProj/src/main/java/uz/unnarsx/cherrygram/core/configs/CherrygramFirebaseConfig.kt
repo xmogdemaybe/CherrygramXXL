@@ -12,20 +12,10 @@ package uz.unnarsx.cherrygram.core.configs
 import android.app.Activity
 import android.content.SharedPreferences
 import androidx.annotation.Keep
-import com.google.firebase.Firebase
-import com.google.firebase.FirebaseApp
-import com.google.firebase.analytics.analytics
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import org.telegram.messenger.ApplicationLoader
-import org.telegram.messenger.MessagesController
-import org.telegram.messenger.UserConfig
-import uz.unnarsx.cherrygram.core.firebase.remoteConfig.RemoteConfigHelper
-import uz.unnarsx.cherrygram.core.helpers.CGResourcesHelper
 import uz.unnarsx.cherrygram.preferences.boolean
 import uz.unnarsx.cherrygram.preferences.int
 import uz.unnarsx.cherrygram.preferences.long
@@ -66,8 +56,8 @@ object CherrygramFirebaseConfig: CoroutineScope by CoroutineScope(
 
     /** AdsGram start */
     var showAdsRandomly by sharedPreferences.boolean("CG_ShowAdsRandomly", false)
-    var showAdsScreenInSettings by sharedPreferences.boolean("CG_ShowAdsScreenInSettings", true)
-    var showAdsInPlayStoreBuilds by sharedPreferences.boolean("CG_ShowAdsInPlayStoreBuilds", true)
+    var showAdsScreenInSettings by sharedPreferences.boolean("CG_ShowAdsScreenInSettings", false)
+    var showAdsInPlayStoreBuilds by sharedPreferences.boolean("CG_ShowAdsInPlayStoreBuilds", false)
     var alwaysShowAdsGramInChats by sharedPreferences.boolean("CG_AlwaysShowAdsGramInChats", false)
     /** AdsGram finish */
 
@@ -82,48 +72,13 @@ object CherrygramFirebaseConfig: CoroutineScope by CoroutineScope(
 
     /** Deleted Gifts start */
     var showDeletedGifts by sharedPreferences.boolean("CG_ShowDeletedGifts", false)
-    var deletedGiftsConfigURL by sharedPreferences.string("CG_DeletedGiftsConfigURL", "https://gitlab.com/arsLan4k1390/Cherrygram-IDS/-/raw/main/gift_list.json?inline=false")
+    var deletedGiftsConfigURL by sharedPreferences.string("CG_DeletedGiftsConfigURL", "")
     var deletedGiftsStickerPackName by sharedPreferences.string("CG_DeletedGiftsStickerPackLink", "Cherrygram_HiddenGifts")
     var deletedGiftsStickerPackOffset by sharedPreferences.int("CG_DeletedGiftsStickerpackOffset", 0)
     /** Deleted Gifts finish */
 
     fun init() {
-        launch {
-            FirebaseApp.initializeApp(ApplicationLoader.applicationContext)
-            FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = true
-            Firebase.analytics.setUserProperty("cherrygram_version", CGResourcesHelper.getCherryVersion())
-            Firebase.analytics.setUserProperty("code_version", CGResourcesHelper.getCodeVersion())
-            Firebase.analytics.setUserProperty("source_code_version", CGResourcesHelper.getSourceCodeVersion())
-            /*FirebaseRemoteConfigHelper_deprecated.init()
-            val success = FirebaseRemoteConfigHelper_deprecated.fetchAndActivate()
-            if (success) {
-                FirebaseRemoteConfigHelper_deprecated.applyConfig()
-            }*/
-
-            RemoteConfigHelper.fetchAndActivate()
-
-            if (allowSafeStars) {
-                val messagesController = MessagesController.getInstance(UserConfig.selectedAccount)
-
-                val exceptions = messagesController.getWebBrowserExceptionsList(false)
-
-                delay(10000)
-                val inAppBrowserEnabled = messagesController.isWebBrowserInAppEnabled
-
-                val hasSafeStarsPro = exceptions.any { it.domain.equals("safestars.pro", ignoreCase = true) }
-                if (!hasSafeStarsPro) {
-                    messagesController.addWebBrowserException("safestars.pro", inAppBrowserEnabled)
-                }
-
-                delay(15000)
-
-                val hasSafeStarsCom = exceptions.any { it.domain.equals("safe-stars.com", ignoreCase = true) }
-                if (!hasSafeStarsCom) {
-                    messagesController.addWebBrowserException("safe-stars.com", inAppBrowserEnabled)
-                }
-            }
-
-        }
+        // Firebase, RemoteConfig и авто-инъекция SafeStars отключены в CherrygramXXL
     }
 
 }

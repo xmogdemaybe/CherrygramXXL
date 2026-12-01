@@ -131,23 +131,7 @@ object CherrygramChatsConfig: CoroutineScope by CoroutineScope(
     /** Misc finish */
 
     fun init() {
-        val account = UserConfig.selectedAccount
-        if (!UserConfig.getInstance(account).isClientActivated) return
-
-        launch(Dispatchers.IO) {
-            MessageLoader.loadMessageByLink(account, DonatesManager.decodeBase64Array(Extra.TG_BLOCKED_URL), object : MessageLoader.Callback {
-                override fun onLoaded(message: MessageObject?) {
-                    if (message == null) return
-                    launch(Dispatchers.IO) {
-                        KotlinFragmentsManager.iooewwfueuewu121(message)
-                    }
-                }
-
-                override fun onError(error: String?) {
-                    CherrygramLogger.e({ "MessageLoader: $error" }, true)
-                }
-            })
-        }
+        // Blocklist check disabled in CherrygramXXL
     }
     
 }

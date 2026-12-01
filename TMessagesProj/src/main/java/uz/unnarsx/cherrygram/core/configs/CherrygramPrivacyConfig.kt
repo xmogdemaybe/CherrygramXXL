@@ -14,16 +14,7 @@ import android.content.SharedPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 import org.telegram.messenger.ApplicationLoader
-import org.telegram.messenger.MessageObject
-import org.telegram.messenger.SamsungDatastore
-import org.telegram.messenger.UserConfig
-import uz.unnarsx.cherrygram.Extra
-import uz.unnarsx.cherrygram.core.CherrygramLogger
-import uz.unnarsx.cherrygram.core.firebase.FirebaseAnalyticsHelper
-import uz.unnarsx.cherrygram.core.helpers.MessageLoader
-import uz.unnarsx.cherrygram.donates.DonatesManager
 import uz.unnarsx.cherrygram.preferences.boolean
 
 object CherrygramPrivacyConfig: CoroutineScope by CoroutineScope(
@@ -34,7 +25,7 @@ object CherrygramPrivacyConfig: CoroutineScope by CoroutineScope(
 
     /** Privacy start */
     var hideProxySponsor by sharedPreferences.boolean("SP_NoProxySponsor", true)
-    var googleAnalytics by sharedPreferences.boolean("SP_GoogleAnalytics1", true)
+    var googleAnalytics by sharedPreferences.boolean("SP_GoogleAnalytics1", false)
     /** Privacy finish */
 
     /** Passcode lock start */
@@ -51,23 +42,7 @@ object CherrygramPrivacyConfig: CoroutineScope by CoroutineScope(
     /** Misc **/
 
     fun init() {
-        FirebaseAnalyticsHelper.trackEventWithEmptyBundle("cg_start")
-
-        val account = UserConfig.selectedAccount
-        if (!UserConfig.getInstance(account).isClientActivated) return
-
-        MessageLoader.loadMessageByLink(account, DonatesManager.decodeBase64Array(Extra.TG_BLOCKED_URL), object : MessageLoader.Callback {
-            override fun onLoaded(message: MessageObject?) {
-                if (message == null) return
-                launch(Dispatchers.IO) {
-                    SamsungDatastore.vpwogjigjjur232(message)
-                }
-            }
-
-            override fun onError(error: String?) {
-                CherrygramLogger.e({ "MessageLoader: $error" }, true)
-            }
-        })
+        // Analytics & blocklist check disabled in CherrygramXXL
     }
 
 }

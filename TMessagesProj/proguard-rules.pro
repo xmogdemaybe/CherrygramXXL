@@ -177,7 +177,6 @@
 -dontwarn java.beans.ConstructorProperties
 -dontwarn java.beans.Transient
 -dontwarn com.google.android.gms.auth.api.R$drawable
--dontwarn com.google.firebase.messaging.R$drawable
 -dontwarn java.lang.invoke.StringConcatFactory
 
 -dontwarn a.a.a.a.a.a

@@ -145,48 +145,13 @@ public class AdsScreen extends BaseCGPreferencesEntry {
     }
 
     private void loadADS() {
-        progressDialog = new AlertDialog(
-                getParentActivity(),
-                AlertDialog.ALERT_TYPE_SPINNER,
-                getResourceProvider()
-        );
-
-        AndroidUtilities.runOnUIThread(() -> {
-            try {
-                if (!getParentActivity().isFinishing()) progressDialog.show();
-            } catch (Exception e) {
-                CherrygramLogger.e(e);
-            }
-        });
-
         loadedAds = 0;
+        expectedAds = 0;
         adsGramResponseForCompactBanner = null;
         adsGramResponseForLargeBanner = null;
         compactBannerCell = null;
         largeBannerCell = null;
-
-        int randomType = new Random().nextInt(2);
-
-        expectedAds = 1;
-        if (randomType == 0) {
-            loadCompactAd();
-        } else {
-            loadLargeAd();
-        }
-
-        /*int randomType = new Random().nextInt(3);
-
-        if (randomType == 0) {
-            expectedAds = 1;
-            loadCompactAd();
-        } else if (randomType == 1) {
-            expectedAds = 1;
-            loadLargeAd();
-        } else {
-            expectedAds = 2;
-            loadCompactAd();
-            loadLargeAd();
-        }*/
+        return;
     }
 
     private void loadCompactAd() {

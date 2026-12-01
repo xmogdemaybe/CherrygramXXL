@@ -12,7 +12,6 @@ import java.time.format.DateTimeFormatter
 apply plugin: 'com.android.application'
 apply plugin: 'org.telegram.build-app-plugin'
 
-apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'kotlin-android'
 apply plugin: 'io.github.valacuz.proguard-dictionary-generator'
 
@@ -426,5 +425,3 @@ tasks.configureEach { task ->
         }
     }
 }
-
-apply plugin: 'com.google.gms.google-services'

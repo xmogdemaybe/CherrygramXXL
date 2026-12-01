@@ -65,10 +65,6 @@ public class Crashlytics implements Thread.UncaughtExceptionHandler {
     public void uncaughtException(@NonNull Thread t, @NonNull Throwable e) {
         if (e instanceof OutOfMemoryError && reservedMemory != null) {
             reservedMemory = null;
-
-            try {
-                FirebaseCrashlyticsHelper.INSTANCE.logAsNonFatal(e);
-            } catch (Throwable ignored) {}
         }
 
         try {

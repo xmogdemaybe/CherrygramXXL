@@ -13,7 +13,6 @@ apply plugin: 'com.android.application'
 apply plugin: 'com.huawei.agconnect'
 apply plugin: 'org.telegram.build-app-plugin'
 
-apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'kotlin-android'
 apply plugin: 'io.github.valacuz.proguard-dictionary-generator'
 
@@ -39,7 +38,6 @@ dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     implementation files('../TMessagesProj/libs/libgsaverification-client.aar')
 
-    implementation 'com.google.firebase:firebase-messaging:25.1.2'
     implementation 'com.huawei.hms:push:6.11.0.300'
     implementation 'com.huawei.hms:maps:6.11.0.304'
     implementation 'com.huawei.hms:location:6.11.0.301'
@@ -434,5 +432,3 @@ tasks.configureEach { task ->
         }
     }
 }
-
-apply plugin: 'com.google.gms.google-services'

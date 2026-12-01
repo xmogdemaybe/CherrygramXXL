@@ -141,10 +141,7 @@ public class AlternativeSupportScreen extends BaseCGPreferencesEntry {
         }
 
         items.add(UItem.asHeader(getString(R.string.AS_ZeroCost)));
-        boolean showAds = CherrygramFirebaseConfig.INSTANCE.getShowAdsScreenInSettings();
-        if (CherrygramCoreConfig.isPlayStoreBuild()) {
-            showAds = showAds && CherrygramFirebaseConfig.INSTANCE.getShowAdsInPlayStoreBuilds();
-        }
+        boolean showAds = false;
         if (showAds) {
             items.add(
                     SettingsActivity.SettingCell.noMonet(SettingsActivity.SettingCell.Factory.of(
