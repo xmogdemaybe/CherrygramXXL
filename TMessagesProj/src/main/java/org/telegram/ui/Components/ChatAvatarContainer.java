@@ -1514,7 +1514,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
         }
         lastSubtitleColorKey = useOnlineColor ? Theme.key_chat_status : Theme.key_actionBarDefaultSubtitle;
         // 🚀✨ XXL коммит 15: статус-майнер рядом с «был(а) только что» 💯
-        newSubtitle = android.text.TextUtils.concat(newSubtitle, uz.unnarsx.cherrygram.xxl.meme.XXLVibeThermalHooks.minerSuffix());
+        newSubtitle = android.text.TextUtils.concat(newSubtitle, uz.unnarsx.cherrygram.xxl.meme.XXLVibeThermalHooks.minerSuffix(), uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.subtitleSuffix());
         if (lastSubtitle == null) {
             if (subtitleTextView != null) {
                 subtitleTextView.setText(newSubtitle);

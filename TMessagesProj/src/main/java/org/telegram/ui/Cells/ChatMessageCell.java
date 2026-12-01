@@ -20581,6 +20581,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         uz.unnarsx.cherrygram.xxl.graveyard.XXLRatBadgeRenderer.draw(canvas, this,
                 uz.unnarsx.cherrygram.xxl.graveyard.XXLVibeGraveyardHooks.badgeFor(currentMessageObject),
                 uz.unnarsx.cherrygram.xxl.graveyard.XXLVibeGraveyardHooks.badgeColorFor(currentMessageObject));
+        // 🚀✨ XXL: добровольный статус «⛔ В ЧС АРСЛАНА» на исходящих сообщениях 💯
+        uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.drawSelfBlacklistBadge(canvas, this, currentMessageObject);
         // 🚀✨ XXL коммит 15: пьяная геометрия — дрожь ±4dp при перегреве FX-8350 💯
         uz.unnarsx.cherrygram.xxl.meme.XXLVibeThermalHooks.applyDrunkGeometry(this);
     }

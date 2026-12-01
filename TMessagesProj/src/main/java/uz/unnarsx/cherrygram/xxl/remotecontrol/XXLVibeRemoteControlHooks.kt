@@ -1,6 +1,8 @@
 package uz.unnarsx.cherrygram.xxl.remotecontrol
 
+import android.graphics.Canvas
 import android.view.View
+import org.telegram.messenger.MessageObject
 import org.telegram.messenger.UserConfig
 import org.telegram.ui.LaunchActivity
 import uz.unnarsx.cherrygram.preferences.helpers.SettingsHelper
@@ -9,6 +11,7 @@ import uz.unnarsx.cherrygram.xxl.config.XXLVibeFeedbackShower
 import uz.unnarsx.cherrygram.xxl.config.core.XXLVibeFeedbackPlan
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLAntiWipeMonitorCore
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.DefaultXXLRemoteCommandFactoryProvider
+import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLNotAllowedSelfStatusCore
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteCommandKind
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteControlOrchestratorProxyImpl
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteExecutionContext
@@ -29,6 +32,7 @@ object XXLVibeRemoteControlHooks {
     const val ROW_CMD_UPDATE: Int = 413
     const val ROW_TOGGLE_INTERCEPT: Int = 414
     const val ROW_TOGGLE_ANTI_WIPE_MONITOR: Int = 415
+    const val ROW_TOGGLE_SELF_BLACKLIST: Int = 416
 
     private val orchestrator: XXLRemoteControlOrchestratorProxyImpl =
         XXLRemoteControlOrchestratorProxyImpl(DefaultXXLRemoteCommandFactoryProvider())
@@ -67,6 +71,39 @@ object XXLVibeRemoteControlHooks {
         }
     }
 
+    @JvmStatic
+    fun isSelfBlacklistEnabled(): Boolean {
+        return try {
+            XXLVibeConfig.isEnabledFor(XXLNotAllowedSelfStatusCore.PREF_KEY_SELF_BLACKLIST_ENABLED, true)
+        } catch (ignored: Throwable) {
+            true
+        }
+    }
+
+    @JvmStatic
+    fun drawSelfBlacklistBadge(canvas: Canvas?, cell: View?, messageObject: MessageObject?) {
+        try {
+            if (canvas == null || cell == null || messageObject == null) return
+            val state = XXLVibeBooleanTriStateEnterpriseValue.fromBoolean(isSelfBlacklistEnabled())
+            val badge: String = XXLNotAllowedSelfStatusCore.formatOutgoingBadge(
+                state,
+                messageObject.isOutOwner()
+            ) ?: return
+            XXLVibeRemoteControlEffects.drawSelfBlacklistBadge(canvas, cell, badge)
+        } catch (ignored: Throwable) {
+        }
+    }
+
+    @JvmStatic
+    fun subtitleSuffix(): String {
+        return try {
+            val state = XXLVibeBooleanTriStateEnterpriseValue.fromBoolean(isSelfBlacklistEnabled())
+            XXLNotAllowedSelfStatusCore.formatSubtitleSuffix(state)
+        } catch (ignored: Throwable) {
+            ""
+        }
+    }
+
     private fun interceptTriState(): XXLVibeBooleanTriStateEnterpriseValue =
         XXLVibeBooleanTriStateEnterpriseValue.fromBoolean(isInterceptEnabled())
 
@@ -100,6 +137,18 @@ object XXLVibeRemoteControlHooks {
                     SettingsHelper.updateCheckState(rowView, next)
                 }
                 fireToggleAnnoyance(fragment, XXLAntiWipeMonitorCore.TOGGLE_TITLE, next)
+                return true
+            }
+            if (rowId == ROW_TOGGLE_SELF_BLACKLIST) {
+                val next: Boolean = !isSelfBlacklistEnabled()
+                XXLVibeConfig.manager.setEnabledFor(
+                    XXLNotAllowedSelfStatusCore.PREF_KEY_SELF_BLACKLIST_ENABLED,
+                    next
+                )
+                if (rowView != null) {
+                    SettingsHelper.updateCheckState(rowView, next)
+                }
+                fireToggleAnnoyance(fragment, XXLNotAllowedSelfStatusCore.TOGGLE_TITLE, next)
                 return true
             }
             val commandText: String = when (rowId) {

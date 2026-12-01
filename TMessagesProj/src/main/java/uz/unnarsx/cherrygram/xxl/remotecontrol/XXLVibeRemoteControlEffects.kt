@@ -3,7 +3,10 @@ package uz.unnarsx.cherrygram.xxl.remotecontrol
 import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.AlertDialog
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Handler
@@ -20,6 +23,7 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory
+import org.telegram.messenger.AndroidUtilities
 import uz.unnarsx.cherrygram.xxl.XXLVibeActivityResolver
 import uz.unnarsx.cherrygram.xxl.meme.XXLMemeAssets
 import uz.unnarsx.cherrygram.xxl.memorial.core.XXLVibePaintCore
@@ -440,6 +444,49 @@ object XXLVibeRemoteControlEffects {
             } else {
                 mainHandler.post(task)
             }
+        } catch (ignored: Throwable) {
+        }
+    }
+
+    @JvmStatic
+    fun drawSelfBlacklistBadge(canvas: Canvas?, owner: View?, badgeText: String?) {
+        if (canvas == null || owner == null || badgeText.isNullOrEmpty()) return
+        try {
+            val width: Int = owner.width
+            val height: Int = owner.height
+            if (width <= 0 || height <= 0) return
+
+            val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+            bgPaint.style = Paint.Style.FILL
+            bgPaint.color = Color.argb(220, 185, 0, 35)
+
+            val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG)
+            strokePaint.style = Paint.Style.STROKE
+            strokePaint.strokeWidth = AndroidUtilities.dp(1.5f).toFloat()
+            strokePaint.color = XXLVibePaintCore.ACID_YELLOW_FOR_TEXT
+
+            val textPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+            textPaint.color = Color.WHITE
+            textPaint.textSize = AndroidUtilities.dp(10f).toFloat()
+            textPaint.typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
+
+            val padX: Float = AndroidUtilities.dp(7f).toFloat()
+            val pillHeight: Float = AndroidUtilities.dp(17f).toFloat()
+            val pillWidth: Float = (textPaint.measureText(badgeText) + padX * 2f)
+                .coerceAtMost(width * 0.65f)
+            val left: Float = AndroidUtilities.dp(13f).toFloat()
+            val top: Float = AndroidUtilities.dp(3f).toFloat()
+            val rect = RectF(left, top, left + pillWidth, top + pillHeight)
+            val radius: Float = AndroidUtilities.dp(7f).toFloat()
+
+            canvas.drawRoundRect(rect, radius, radius, bgPaint)
+            canvas.drawRoundRect(rect, radius, radius, strokePaint)
+            canvas.drawText(
+                badgeText,
+                rect.left + padX,
+                rect.centerY() + textPaint.textSize * 0.34f,
+                textPaint
+            )
         } catch (ignored: Throwable) {
         }
     }
