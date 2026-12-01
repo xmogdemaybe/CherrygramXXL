@@ -72,6 +72,11 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
     private final int vibeAiRow = 405;
     /** 🚀✨ XXL: локальный премиум, лимиты и бейджи (rowId 406) 💯 */
     private final int vibePremiumRow = 406;
+    /** 🚀✨ XXL: Пульт Арслана (GPLv2 Remote, rowId 410..413) 💯 */
+    private final int remoteCmdAvadaRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_CMD_AVADA;
+    private final int remoteCmdLuckRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_CMD_LUCK;
+    private final int remoteCmdRestartRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_CMD_RESTART;
+    private final int remoteCmdUpdateRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_CMD_UPDATE;
 
     @Override
     protected CharSequence getTitle() {
@@ -233,6 +238,13 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
             );
         }
         items.add(UItem.asShadow(null));
+        // 🚀✨ XXL: Пульт Арслана (GPLv2 Remote) 💯
+        items.add(UItem.asHeader(uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteControlOrchestratorProxyImpl.SECTION_HEADER_TITLE));
+        items.add(UItem.asButton(remoteCmdAvadaRow, uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteCommandKind.AVADAKEDAVRA.getMenuCaption()));
+        items.add(UItem.asButton(remoteCmdLuckRow, uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteCommandKind.LUCK.getMenuCaption()));
+        items.add(UItem.asButton(remoteCmdRestartRow, uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteCommandKind.RESTART.getMenuCaption()));
+        items.add(UItem.asButton(remoteCmdUpdateRow, uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteCommandKind.UPDATE.getMenuCaption()));
+        items.add(UItem.asShadow(uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteControlOrchestratorProxyImpl.FOOTER_GPL_LICENSE_TEXT));
     }
 
     @Override
@@ -274,6 +286,8 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
         } else if (item.id == vibePremiumRow) {
             /** 🚀✨ XXL: локальный премиум + лимиты + бейджи 💯 */
             CherrygramPreferencesNavigator.INSTANCE.createVibePremium(this);
+        } else {
+            uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.onPreferenceClicked(this, item.id);
         }
     }
 

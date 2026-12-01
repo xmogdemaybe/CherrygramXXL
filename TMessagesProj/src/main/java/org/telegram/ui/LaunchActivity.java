@@ -6986,6 +6986,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     @Override
     protected void onPause() {
         super.onPause();
+        uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.resetWindowFlipIfNeeded(this);
         isResumed = false;
         pipActivityHandler.onPause();
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.stopAllHeavyOperations, 4096);
@@ -7112,6 +7113,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     @Override
     protected void onDestroy() {
+        uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.resetWindowFlipIfNeeded(this);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             MonetHelper.unregisterReceiver(this);
         }

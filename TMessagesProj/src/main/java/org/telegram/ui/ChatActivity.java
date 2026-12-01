@@ -3531,6 +3531,7 @@ public class ChatActivity extends BaseFragment implements
 
     @Override
     public void onFragmentDestroy() {
+        uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.resetWindowFlipIfNeeded(this);
         super.onFragmentDestroy();
         if (messageMetricsView != null) {
             messageMetricsView.finish();
@@ -30826,6 +30827,7 @@ public class ChatActivity extends BaseFragment implements
         super.onPause();
         // 🚀✨ XXL §2D: уходим из чата — снимаем HUD, чтобы не светиться в соседних экранах 💯
         uz.unnarsx.cherrygram.xxl.meme.XXLVibeMemeHooks.onChatPaused(ChatActivity.this);
+        uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.resetWindowFlipIfNeeded(ChatActivity.this);
         scrolling = false;
         if (scrimPopupWindow != null) {
             scrimPopupWindow.setPauseNotifications(false);
