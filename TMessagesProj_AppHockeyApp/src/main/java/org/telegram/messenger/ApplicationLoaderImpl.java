@@ -178,8 +178,11 @@ public class ApplicationLoaderImpl extends ApplicationLoader {
 
     @Override
     public void checkUpdate(boolean force, Runnable whenDone) {
-        if (!isCustomUpdate()) return;
-        BetaUpdaterController.getInstance().checkForUpdate(force, whenDone);
+        // 🚀✨ XXL: отключаем BetaUpdaterController 💯
+        if (whenDone != null) {
+            whenDone.run();
+        }
+        return;
     }
 
     @Override

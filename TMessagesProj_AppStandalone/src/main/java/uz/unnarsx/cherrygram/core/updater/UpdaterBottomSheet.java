@@ -139,6 +139,12 @@ public class UpdaterBottomSheet extends BottomSheet implements NotificationCente
     }
 
     public static void showAlert(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update) {
+        // 🚀✨ XXL: реальный UpdaterBottomSheet отключён 💯
+        return;
+    }
+
+    @SuppressWarnings("unused")
+    private static void unusedShowAlert(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update) {
         UpdaterBottomSheet alert = new UpdaterBottomSheet(fragment, fragment.getContext(), fragment.getResourceProvider(), available, update);
         alert.setFragmentParams(fragment);
         if (fragment.getParentActivity() != null) {

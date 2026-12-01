@@ -6213,6 +6213,16 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public void checkAppUpdate(boolean force, Browser.Progress progress, boolean updateAlways) {
+        // 🚀✨ XXL: штатный апдейтер Cherrygram выпилен (никаких 11.6.0-попапов от Арслана) 💯
+        if (progress != null) {
+            progress.end();
+        }
+        SharedConfig.setNewAppVersionAvailable(null);
+        return;
+    }
+
+    @SuppressWarnings("unused")
+    private void unusedCheckAppUpdate(boolean force, Browser.Progress progress, boolean updateAlways) {
         /*if (!ApplicationLoader.isStandaloneBuild() && !ApplicationLoader.isBetaBuild()) {
             return;
         }
@@ -9573,7 +9583,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public void showUpdaterBottomSheet(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update) {
-        ApplicationLoader.applicationLoaderInstance.showUpdaterBottomSheet(fragment, available, update);
+        // 🚀✨ XXL: реальный UpdaterBottomSheet выпилен; работает только пародийный !update 💯
+        return;
     }
 
     private void processFeats() {

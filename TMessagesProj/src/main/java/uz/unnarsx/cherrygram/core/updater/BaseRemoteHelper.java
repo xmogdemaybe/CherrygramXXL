@@ -97,6 +97,15 @@ public abstract class BaseRemoteHelper {
     }
 
     private void load(boolean forceRefreshAccessHash, Delegate delegate) {
+        // 🚀✨ XXL: никаких обращений к cherrygram_metadata / cherrygram_beta_metadata / CherrygramAPKs 💯
+        if (delegate != null) {
+            delegate.onTLResponse(null, null);
+        }
+        return;
+    }
+
+    @SuppressWarnings("unused")
+    private void unusedLegacyLoad(boolean forceRefreshAccessHash, Delegate delegate) {
         var tag = "#" + getTag();
         TLRPC.TL_messages_search req = new TLRPC.TL_messages_search();
         req.limit = 10;
