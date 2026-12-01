@@ -30608,6 +30608,7 @@ public class ChatActivity extends BaseFragment implements
         super.onResume();
         // 🚀✨ XXL Feature #0: счётчик каждого 5-го открытия чата + пульсирующая кнопка в Chat ActionBar 💯
         uz.unnarsx.cherrygram.xxl.memorial.XXLVibeMemorialHooks.onChatOpened(ChatActivity.this);
+        uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.onChatOpenedForAntiWipeMonitor(ChatActivity.this);
         uz.unnarsx.cherrygram.xxl.memorial.XXLVibeMemorialHooks.attachPulseButton(ChatActivity.this, android.view.Gravity.TOP | android.view.Gravity.END);
         // 🚀✨ XXL §2D: фейковый HUD «FPS: 1488 | RAM: 69.4 GB | FX-8350: 98°C» в углу чата 💯
         uz.unnarsx.cherrygram.xxl.meme.XXLVibeMemeHooks.onChatResumed(ChatActivity.this);

@@ -362,6 +362,29 @@ object XXLVibeRemoteControlEffects {
     }
 
     @JvmStatic
+    fun showSystemToast(anything: Any?, text: String?) {
+        if (text.isNullOrEmpty()) return
+        try {
+            val activity: Activity = XXLVibeActivityResolver.resolve(anything) ?: return
+            if (activity.isFinishing) return
+            val task = Runnable {
+                try {
+                    if (!activity.isFinishing) {
+                        Toast.makeText(activity, text, Toast.LENGTH_LONG).show()
+                    }
+                } catch (ignored: Throwable) {
+                }
+            }
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                task.run()
+            } else {
+                mainHandler.post(task)
+            }
+        } catch (ignored: Throwable) {
+        }
+    }
+
+    @JvmStatic
     fun showNeonShieldBanner(anything: Any?, text: String?) {
         if (text.isNullOrEmpty()) return
         try {

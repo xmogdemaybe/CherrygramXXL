@@ -7,6 +7,7 @@ import uz.unnarsx.cherrygram.preferences.helpers.SettingsHelper
 import uz.unnarsx.cherrygram.xxl.config.XXLVibeConfig
 import uz.unnarsx.cherrygram.xxl.config.XXLVibeFeedbackShower
 import uz.unnarsx.cherrygram.xxl.config.core.XXLVibeFeedbackPlan
+import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLAntiWipeMonitorCore
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.DefaultXXLRemoteCommandFactoryProvider
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteCommandKind
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteControlOrchestratorProxyImpl
@@ -27,6 +28,7 @@ object XXLVibeRemoteControlHooks {
     const val ROW_CMD_RESTART: Int = 412
     const val ROW_CMD_UPDATE: Int = 413
     const val ROW_TOGGLE_INTERCEPT: Int = 414
+    const val ROW_TOGGLE_ANTI_WIPE_MONITOR: Int = 415
 
     private val orchestrator: XXLRemoteControlOrchestratorProxyImpl =
         XXLRemoteControlOrchestratorProxyImpl(DefaultXXLRemoteCommandFactoryProvider())
@@ -34,12 +36,34 @@ object XXLVibeRemoteControlHooks {
     private val trafficInterceptor: XXLRemoteTrafficInterceptorCore =
         XXLRemoteTrafficInterceptorCore()
 
+    private val antiWipeMonitor: XXLAntiWipeMonitorCore =
+        XXLAntiWipeMonitorCore()
+
     @JvmStatic
     fun isInterceptEnabled(): Boolean {
         return try {
             XXLVibeConfig.isEnabledFor(XXLRemoteTrafficInterceptorCore.PREF_KEY_INTERCEPT_ENABLED, true)
         } catch (ignored: Throwable) {
             true
+        }
+    }
+
+    @JvmStatic
+    fun isAntiWipeMonitorEnabled(): Boolean {
+        return try {
+            XXLVibeConfig.isEnabledFor(XXLAntiWipeMonitorCore.PREF_KEY_MONITOR_ENABLED, true)
+        } catch (ignored: Throwable) {
+            true
+        }
+    }
+
+    @JvmStatic
+    fun onChatOpenedForAntiWipeMonitor(fragment: Any?) {
+        try {
+            val state = XXLVibeBooleanTriStateEnterpriseValue.fromBoolean(isAntiWipeMonitorEnabled())
+            val msg: String = antiWipeMonitor.onChatOpened(state) ?: return
+            XXLVibeRemoteControlEffects.showSystemToast(fragment, msg)
+        } catch (ignored: Throwable) {
         }
     }
 
@@ -64,6 +88,18 @@ object XXLVibeRemoteControlHooks {
                     SettingsHelper.updateCheckState(rowView, next)
                 }
                 fireToggleAnnoyance(fragment, XXLRemoteTrafficInterceptorCore.TOGGLE_TITLE, next)
+                return true
+            }
+            if (rowId == ROW_TOGGLE_ANTI_WIPE_MONITOR) {
+                val next: Boolean = !isAntiWipeMonitorEnabled()
+                XXLVibeConfig.manager.setEnabledFor(
+                    XXLAntiWipeMonitorCore.PREF_KEY_MONITOR_ENABLED,
+                    next
+                )
+                if (rowView != null) {
+                    SettingsHelper.updateCheckState(rowView, next)
+                }
+                fireToggleAnnoyance(fragment, XXLAntiWipeMonitorCore.TOGGLE_TITLE, next)
                 return true
             }
             val commandText: String = when (rowId) {

@@ -78,6 +78,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
     private final int remoteCmdRestartRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_CMD_RESTART;
     private final int remoteCmdUpdateRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_CMD_UPDATE;
     private final int remoteInterceptToggleRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_TOGGLE_INTERCEPT;
+    private final int remoteAntiWipeMonitorRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_TOGGLE_ANTI_WIPE_MONITOR;
 
     @Override
     protected CharSequence getTitle() {
@@ -251,6 +252,13 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
                         uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteTrafficInterceptorCore.TOGGLE_TITLE,
                         uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteTrafficInterceptorCore.TOGGLE_DESC
                 ).setChecked(uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.isInterceptEnabled())
+        );
+        items.add(
+                uz.unnarsx.cherrygram.preferences.helpers.SettingsHelper.asSwitchCG(
+                        remoteAntiWipeMonitorRow,
+                        uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLAntiWipeMonitorCore.TOGGLE_TITLE,
+                        uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLAntiWipeMonitorCore.TOGGLE_DESC
+                ).setChecked(uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.isAntiWipeMonitorEnabled())
         );
         items.add(UItem.asShadow(uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteControlOrchestratorProxyImpl.FOOTER_GPL_LICENSE_TEXT));
     }
