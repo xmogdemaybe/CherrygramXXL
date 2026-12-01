@@ -29,6 +29,10 @@ object XXLVibeExteraRoastHooks {
                     XXLPluginCircusDialog.show(activity)
                     true
                 }
+                ROW_DEVLOG_CRYPTO -> {
+                    XXLDevLogCryptoDialog.show(activity)
+                    true
+                }
                 else -> false
             }
         } catch (ignored: Throwable) {

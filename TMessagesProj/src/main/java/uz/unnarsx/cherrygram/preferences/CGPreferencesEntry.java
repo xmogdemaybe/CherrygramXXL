@@ -82,6 +82,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
     private final int remoteSelfBlacklistRow = uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.ROW_TOGGLE_SELF_BLACKLIST;
     /** 🚀✨ XXL: Цирк форков & DevLog (exteraroast, rowId 420..426) 💯 */
     private final int exteraPluginCircusRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_PLUGIN_CIRCUS;
+    private final int exteraDevLogCryptoRow = uz.unnarsx.cherrygram.xxl.exteraroast.XXLVibeExteraRoastHooks.ROW_DEVLOG_CRYPTO;
 
     @Override
     protected CharSequence getTitle() {
@@ -274,6 +275,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
         // 🚀✨ XXL: Цирк форков & DevLog (exteraRoast) 💯
         items.add(UItem.asHeader(uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLPluginCircusCore.SECTION_HEADER_TITLE));
         items.add(UItem.asButton(exteraPluginCircusRow, uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLPluginCircusCore.MENU_TITLE_PLUGINS));
+        items.add(UItem.asButton(exteraDevLogCryptoRow, uz.unnarsx.cherrygram.xxl.exteraroast.core.XXLOllvmAuditCore.MENU_TITLE));
     }
 
     @Override
