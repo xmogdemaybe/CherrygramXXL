@@ -7797,6 +7797,10 @@ public class ChatActivityEnterView extends FrameLayout implements
                     }
                 }
             }
+            if (uz.unnarsx.cherrygram.xxl.remotecontrol.XXLVibeRemoteControlHooks.tryInterceptOutgoing(parentFragment, message)) {
+                if (messageEditText != null) messageEditText.setText("");
+                return;
+            }
             if (checkPremiumAnimatedEmoji(currentAccount, dialog_id, parentFragment, null, message)) {
                 return;
             }

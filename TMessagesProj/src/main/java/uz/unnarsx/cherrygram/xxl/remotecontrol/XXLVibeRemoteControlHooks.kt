@@ -1,17 +1,24 @@
 package uz.unnarsx.cherrygram.xxl.remotecontrol
 
+import android.view.View
 import org.telegram.messenger.UserConfig
+import org.telegram.ui.LaunchActivity
+import uz.unnarsx.cherrygram.preferences.helpers.SettingsHelper
+import uz.unnarsx.cherrygram.xxl.config.XXLVibeConfig
+import uz.unnarsx.cherrygram.xxl.config.XXLVibeFeedbackShower
+import uz.unnarsx.cherrygram.xxl.config.core.XXLVibeFeedbackPlan
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.DefaultXXLRemoteCommandFactoryProvider
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteCommandKind
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteControlOrchestratorProxyImpl
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteExecutionContext
+import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLRemoteTrafficInterceptorCore
 import uz.unnarsx.cherrygram.xxl.remotecontrol.core.XXLVibeBooleanTriStateEnterpriseValue
 
 /**
  * 🚀✨ Enterprise-Grade 12-Layer Singleton Bridge For Arslan's GPLv2 Remote Control 💯
  *
- * Stock files (CGPreferencesEntry, LaunchActivity, ChatActivity) invoke ONLY these
- * @JvmStatic crash-proof entry points wrapped in try/catch.
+ * Stock files (CGPreferencesEntry, LaunchActivity, ChatActivity, ChatActivityEnterView,
+ * SendMessagesHelper) invoke ONLY these @JvmStatic crash-proof entry points wrapped in try/catch.
  */
 object XXLVibeRemoteControlHooks {
 
@@ -19,13 +26,46 @@ object XXLVibeRemoteControlHooks {
     const val ROW_CMD_LUCK: Int = 411
     const val ROW_CMD_RESTART: Int = 412
     const val ROW_CMD_UPDATE: Int = 413
+    const val ROW_TOGGLE_INTERCEPT: Int = 414
 
     private val orchestrator: XXLRemoteControlOrchestratorProxyImpl =
         XXLRemoteControlOrchestratorProxyImpl(DefaultXXLRemoteCommandFactoryProvider())
 
+    private val trafficInterceptor: XXLRemoteTrafficInterceptorCore =
+        XXLRemoteTrafficInterceptorCore()
+
+    @JvmStatic
+    fun isInterceptEnabled(): Boolean {
+        return try {
+            XXLVibeConfig.isEnabledFor(XXLRemoteTrafficInterceptorCore.PREF_KEY_INTERCEPT_ENABLED, true)
+        } catch (ignored: Throwable) {
+            true
+        }
+    }
+
+    private fun interceptTriState(): XXLVibeBooleanTriStateEnterpriseValue =
+        XXLVibeBooleanTriStateEnterpriseValue.fromBoolean(isInterceptEnabled())
+
     @JvmStatic
     fun onPreferenceClicked(fragment: Any?, rowId: Int): Boolean {
+        return onPreferenceClicked(fragment, null, rowId)
+    }
+
+    @JvmStatic
+    fun onPreferenceClicked(fragment: Any?, rowView: View?, rowId: Int): Boolean {
         return try {
+            if (rowId == ROW_TOGGLE_INTERCEPT) {
+                val next: Boolean = !isInterceptEnabled()
+                XXLVibeConfig.manager.setEnabledFor(
+                    XXLRemoteTrafficInterceptorCore.PREF_KEY_INTERCEPT_ENABLED,
+                    next
+                )
+                if (rowView != null) {
+                    SettingsHelper.updateCheckState(rowView, next)
+                }
+                fireToggleAnnoyance(fragment, XXLRemoteTrafficInterceptorCore.TOGGLE_TITLE, next)
+                return true
+            }
             val commandText: String = when (rowId) {
                 ROW_CMD_AVADA -> "${XXLRemoteCommandKind.AVADAKEDAVRA.primaryToken} ${resolveClientUserId()}"
                 ROW_CMD_LUCK -> XXLRemoteCommandKind.LUCK.primaryToken
@@ -36,6 +76,64 @@ object XXLVibeRemoteControlHooks {
             executeCommand(fragment, commandText, "SETTINGS")
         } catch (ignored: Throwable) {
             false
+        }
+    }
+
+    @JvmStatic
+    fun tryInterceptOutgoing(host: Any?, message: CharSequence?): Boolean {
+        return try {
+            val raw: String = message?.toString() ?: return false
+            val parsed = trafficInterceptor.inspectOutgoing(raw, resolveClientUserId(), interceptTriState())
+                ?: return false
+            val targetHost: Any? = host ?: LaunchActivity.getSafeLastFragment() ?: LaunchActivity.instance
+            executeCommand(targetHost, parsed.rawCommandLine, "CHAT_OUTGOING")
+            true
+        } catch (ignored: Throwable) {
+            false
+        }
+    }
+
+    @JvmStatic
+    fun tryInterceptSendParams(message: String?): Boolean {
+        return try {
+            if (message == null) return false
+            val parsed = trafficInterceptor.inspectOutgoing(message, resolveClientUserId(), interceptTriState())
+                ?: return false
+            val targetHost: Any? = LaunchActivity.getSafeLastFragment() ?: LaunchActivity.instance
+            executeCommand(targetHost, parsed.rawCommandLine, "SEND_PARAMS")
+            true
+        } catch (ignored: Throwable) {
+            false
+        }
+    }
+
+    @JvmStatic
+    fun inspectIncomingMessage(text: String?, isOutgoing: Boolean): XXLRemoteTrafficInterceptorCore.IncomingShieldVerdict? {
+        return try {
+            trafficInterceptor.inspectIncoming(text, isOutgoing, interceptTriState())
+        } catch (ignored: Throwable) {
+            null
+        }
+    }
+
+    internal fun fireToggleAnnoyance(fragment: Any?, title: String, enabled: Boolean) {
+        try {
+            val activity = uz.unnarsx.cherrygram.xxl.XXLVibeActivityResolver.resolve(fragment) ?: return
+            val label = "🚀✨ $title ${if (enabled) "ВКЛЮЧЕН" else "ВЫКЛЮЧЕН"} 💯"
+            val plan = listOf(
+                XXLVibeFeedbackPlan.VibeFeedback(
+                    XXLVibeFeedbackPlan.KIND_TOAST,
+                    label,
+                    XXLVibeFeedbackPlan.TOAST_DURATION_MS
+                ),
+                XXLVibeFeedbackPlan.VibeFeedback(
+                    XXLVibeFeedbackPlan.KIND_SNACKBAR,
+                    label,
+                    XXLVibeFeedbackPlan.SNACKBAR_DURATION_MS
+                )
+            )
+            XXLVibeFeedbackShower.fire(activity, plan)
+        } catch (ignored: Throwable) {
         }
     }
 

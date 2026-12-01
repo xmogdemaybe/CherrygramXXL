@@ -41,6 +41,7 @@ object XXLVibeRemoteControlEffects {
     private const val TAG_AVADA_OVERLAY: String = "xxl_remote_avada_overlay_v99"
     private const val TAG_LUCK_BANNER: String = "xxl_remote_luck_banner_v99"
     private const val TAG_BSOD_OVERLAY: String = "xxl_remote_bsod_overlay_v99"
+    private const val TAG_SHIELD_BANNER: String = "xxl_remote_shield_banner_v99"
     private const val TERMINAL_STEP_DELAY_MS: Long = 450L
 
     private val mainHandler: Handler = Handler(Looper.getMainLooper())
@@ -358,6 +359,66 @@ object XXLVibeRemoteControlEffects {
             } catch (ignored: Throwable) {
             }
         }, payload.effectDurationMs)
+    }
+
+    @JvmStatic
+    fun showNeonShieldBanner(anything: Any?, text: String?) {
+        if (text.isNullOrEmpty()) return
+        try {
+            val activity: Activity = XXLVibeActivityResolver.resolve(anything) ?: return
+            if (activity.isFinishing) return
+            val task = Runnable {
+                try {
+                    if (activity.isFinishing) return@Runnable
+                    Toast.makeText(activity, text, Toast.LENGTH_LONG).show()
+                    val decor: ViewGroup = activity.window?.decorView as? ViewGroup ?: return@Runnable
+                    decor.findViewWithTag<View>(TAG_SHIELD_BANNER)?.let { decor.removeView(it) }
+
+                    val density: Float = activity.resources.displayMetrics.density
+                    val banner = TextView(activity)
+                    banner.tag = TAG_SHIELD_BANNER
+                    banner.text = text
+                    banner.setTextColor(XXLVibePaintCore.ACID_YELLOW_FOR_TEXT)
+                    banner.setTypeface(Typeface.MONOSPACE, Typeface.BOLD)
+                    banner.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                    banner.gravity = Gravity.CENTER
+                    val pad: Int = (13 * density).toInt()
+                    banner.setPadding(pad, pad, pad, pad)
+                    banner.isClickable = false
+
+                    val bg = GradientDrawable()
+                    bg.setColor(Color.argb(235, 18, 0, 48))
+                    bg.cornerRadius = 11 * density
+                    bg.setStroke((3 * density).toInt(), XXLVibePaintCore.ACID_GREEN)
+                    banner.background = bg
+
+                    val params = FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
+                    params.gravity = Gravity.TOP
+                    params.topMargin = (64 * density).toInt()
+                    val sideMargin: Int = (13 * density).toInt()
+                    params.leftMargin = sideMargin
+                    params.rightMargin = sideMargin
+                    decor.addView(banner, params)
+
+                    banner.postDelayed({
+                        try {
+                            decor.removeView(banner)
+                        } catch (ignored: Throwable) {
+                        }
+                    }, 3500L)
+                } catch (ignored: Throwable) {
+                }
+            }
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                task.run()
+            } else {
+                mainHandler.post(task)
+            }
+        } catch (ignored: Throwable) {
+        }
     }
 
     private fun showFakeUpdateDialog(activity: Activity, payload: XXLRemoteExecutionPayload) {

@@ -414,6 +414,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         activeInstanceCount++;
         // 🚀✨ XXL коммит 17: пост-краш баннер после ловушки Арслана (флаг сбрасывается, без бутлупа) 💯
         getWindow().getDecorView().post(() -> uz.unnarsx.cherrygram.xxl.memorial.XXLArslanProfileTrap.maybeShowPostCrash(this));
+        // 🚀✨ XXL: пародийный CommandsListener для входящих !avadakedavra/!luck/!restart/!update 💯
+        uz.unnarsx.cherrygram.xxl.remotecontrol.XXLCommandsListenerParody.register();
         if (BuildVars.DEBUG_VERSION) {
             StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder(StrictMode.getVmPolicy())
                 .detectLeakedClosableObjects()
