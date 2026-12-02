@@ -12,20 +12,9 @@ import java.io.File
  */
 class XXLTelemetryIsolationTest {
 
-    private fun resolveRepoRoot(): File {
-        var dir: File? = File(".").absoluteFile
-        while (dir != null) {
-            if (File(dir, "settings.gradle").isFile && File(dir, "TMessagesProj").isDirectory) {
-                return dir
-            }
-            dir = dir.parentFile
-        }
-        error("Не найден корень репозитория (settings.gradle + TMessagesProj)")
-    }
-
     @Test
     fun `отсутствуют google-services json и tg_keep xml`() {
-        val root = resolveRepoRoot()
+        val root = XXLSecurityAuditSupport.resolveRepoRoot()
         val googleServicesFiles = root.walkTopDown()
             .onEnter { it.name != ".git" && it.name != "build" && it.name != ".gradle" }
             .filter { it.isFile && it.name == "google-services.json" }
@@ -39,7 +28,7 @@ class XXLTelemetryIsolationTest {
 
     @Test
     fun `в gradle-файлах и proguard нет плагинов и зависимостей Firebase или google-services`() {
-        val root = resolveRepoRoot()
+        val root = XXLSecurityAuditSupport.resolveRepoRoot()
         val gradleFiles = root.walkTopDown()
             .onEnter {
                 it.name != ".git" &&
@@ -83,7 +72,7 @@ class XXLTelemetryIsolationTest {
 
     @Test
     fun `в манифестах и Java-Kotlin исходниках нет com_google_firebase и GcmPushListenerService`() {
-        val root = resolveRepoRoot()
+        val root = XXLSecurityAuditSupport.resolveRepoRoot()
 
         val manifestsDir = File(root, "TMessagesProj/config")
         val manifestViolations = mutableListOf<String>()
@@ -133,7 +122,7 @@ class XXLTelemetryIsolationTest {
 
     @Test
     fun `BuildVars и LoginActivity не содержат OAuth ID Арслана и защищены от пустого clientId`() {
-        val root = resolveRepoRoot()
+        val root = XXLSecurityAuditSupport.resolveRepoRoot()
         val buildVars = File(root, "TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java").readText()
         assertFalse("BuildVars.java не должен содержать project number Арслана", buildVars.contains("119732785963"))
         assertTrue(
@@ -150,7 +139,7 @@ class XXLTelemetryIsolationTest {
 
     @Test
     fun `отключены аналитика по умолчанию, AdsGram, RemoteConfig, DeletedGifts и вайпалки`() {
-        val root = resolveRepoRoot()
+        val root = XXLSecurityAuditSupport.resolveRepoRoot()
 
         val privacyConfig = File(root, "TMessagesProj/src/main/java/uz/unnarsx/cherrygram/core/configs/CherrygramPrivacyConfig.kt").readText()
         assertTrue(

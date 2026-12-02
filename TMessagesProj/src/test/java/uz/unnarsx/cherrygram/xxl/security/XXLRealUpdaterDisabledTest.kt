@@ -14,17 +14,6 @@ import java.io.File
 
 class XXLRealUpdaterDisabledTest {
 
-    private fun resolveRepoRoot(): File {
-        var dir: File? = File(".").absoluteFile
-        while (dir != null) {
-            if (File(dir, "settings.gradle").isFile && File(dir, "TMessagesProj").isDirectory) {
-                return dir
-            }
-            dir = dir.parentFile
-        }
-        error("Не найден корень репозитория (settings.gradle + TMessagesProj)")
-    }
-
     private fun methodBodyStartingAt(file: File, signatureSnippet: String): String {
         val text = file.readText()
         val sigIdx = text.indexOf(signatureSnippet)
@@ -61,7 +50,7 @@ class XXLRealUpdaterDisabledTest {
 
     @Test
     fun `LaunchActivity checkAppUpdate and showUpdaterBottomSheet short-circuit early`() {
-        val root = resolveRepoRoot()
+        val root = XXLSecurityAuditSupport.resolveRepoRoot()
         val launch = File(root, "TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java")
 
         val checkBody = methodBodyStartingAt(
@@ -83,7 +72,7 @@ class XXLRealUpdaterDisabledTest {
 
     @Test
     fun `UpdateHelper and BaseRemoteHelper short-circuit before hitting Arslan metadata channels`() {
-        val root = resolveRepoRoot()
+        val root = XXLSecurityAuditSupport.resolveRepoRoot()
         val updateHelper = File(root, "TMessagesProj/src/main/java/uz/unnarsx/cherrygram/core/updater/UpdateHelper.java")
         val checkBody = methodBodyStartingAt(
             updateHelper,
@@ -101,7 +90,7 @@ class XXLRealUpdaterDisabledTest {
 
     @Test
     fun `UpdaterBottomSheet showAlert is neutralized in App and Standalone flavors`() {
-        val root = resolveRepoRoot()
+        val root = XXLSecurityAuditSupport.resolveRepoRoot()
         val paths = listOf(
             "TMessagesProj_App/src/main/java/uz/unnarsx/cherrygram/core/updater/UpdaterBottomSheet.java",
             "TMessagesProj_AppStandalone/src/main/java/uz/unnarsx/cherrygram/core/updater/UpdaterBottomSheet.java"
@@ -118,7 +107,7 @@ class XXLRealUpdaterDisabledTest {
 
     @Test
     fun `parody fake update command remains intact`() {
-        val root = resolveRepoRoot()
+        val root = XXLSecurityAuditSupport.resolveRepoRoot()
         val core = File(root, "TMessagesProj/src/main/java/uz/unnarsx/cherrygram/xxl/remotecontrol/core/XXLRemoteCommandCore.kt").readText()
         assertTrue(core.contains("Доступен Cherrygram 11.6.0"))
         assertTrue(core.contains("Обновить (0 Б)"))

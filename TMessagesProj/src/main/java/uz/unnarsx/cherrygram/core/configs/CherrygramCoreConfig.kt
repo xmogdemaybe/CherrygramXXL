@@ -123,11 +123,12 @@ object CherrygramCoreConfig: CoroutineScope by CoroutineScope(
     /** AppSec start */
     var showNotifications by sharedPreferences.boolean("CG_ShowNotifications", true)
 
-    var checkContent by sharedPreferences.boolean("CG_CheckContent3", false)
+    var checkContent: Boolean
+        get() = false
+        set(_) {}
+
     @JvmStatic
-    fun setCheckContentEnabled() {
-        if (!isPlayStoreBuild()) checkContent = true
-    }
+    fun setCheckContentEnabled() {}
 
     var has_jni_hook by sharedPreferences.boolean("CG_has_jni_hook", false)
     @JvmStatic
