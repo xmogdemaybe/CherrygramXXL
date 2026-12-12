@@ -82,29 +82,36 @@ object XXLHallOfCriticsCore {
                 id = "ilya",
                 title = "Илья (immat0x1)",
                 quote = "«Большие изменения у нас делаются клодиком. Разбирайте APK нейронками! " +
-                    "Я правда не знаю, как сделать песочницу в Chaquopy, зато есть JavaHook. Значка №0 не существует».",
-                note = "Пруфы 1:1 (5 скриншотов — тапни на любой для зума):",
+                    "Я правда не знаю, как сделать песочницу в Chaquopy, зато есть JavaHook. Значка №0 не существует. " +
+                    "Последний год пишем при помощи гибрида вайбкода и селфкодинга. " +
+                    "Разрешения в Chaquopy + Xposed — развод, песочница невозможна, а Python в ~40 раз медленнее Java».",
+                note = "Пруфы 1:1 (7 скриншотов — тапни на любой для зума):",
                 assetPaths = listOf(
                     "exteraroast/roast_ilya_claude.jpg",
                     "exteraroast/roast_ilya_apk_ai.jpg",
                     "exteraroast/roast_badges_backdoor.png",
                     "exteraroast/roast_culprit_plugin.png",
-                    "exteraroast/roast_devlog_lalala.png"
+                    "exteraroast/roast_devlog_lalala.png",
+                    "exteraroast/roast_ilya_vibecode.jpg",
+                    "exteraroast/roast_sandbox_xposed.jpg"
                 )
             ),
             XXLCriticCardModel(
                 id = "vladislav",
                 title = "Владислав",
-                quote = "«Дисклеймер: это лично моё мнение, против авторов ничего не имею»",
-                note = "(и 290 комментов про то, как достал Клодик, косой MD3 и жидкое стекло)",
+                quote = "«Дисклеймер: это лично моё мнение, против авторов ничего не имею. Мне надоели эти нейрокальные видео с вайбкод клиентами написанными на коленке»",
+                note = "(и 290 комментов про Клодика, косой MD3 и жидкое стекло — в том же канале, где признались в годе гибридного вайбкода)",
                 assetPaths = listOf("exteraroast/roast_vladislav_1to1.png")
             ),
             XXLCriticCardModel(
                 id = "arslan",
                 title = "Арслан (unn::ars)",
-                quote = "«Бля, это же конченый, я уже высказывался тоже»",
-                note = "(залил !avadakedavra в 11.5.0 и собирает @username в Crashlytics)",
-                assetPaths = listOf("exteraroast/roast_arslan_comment.png"),
+                quote = "«Бля, это же конченый, я уже высказывался тоже. Don't use any ai slop»",
+                note = "(ссылается на Telegram API ToS 1.4 «запрещены действия без ведома пользователя», залив !avadakedavra, TRUSTED_ADMINS и сбор @username в Crashlytics)",
+                assetPaths = listOf(
+                    "exteraroast/roast_arslan_comment.png",
+                    "exteraroast/roast_arslan_tos14.jpg"
+                ),
                 codeSnippet = ARSLAN_COMMANDS_LISTENER_SNIPPET
             ),
             XXLCriticCardModel(

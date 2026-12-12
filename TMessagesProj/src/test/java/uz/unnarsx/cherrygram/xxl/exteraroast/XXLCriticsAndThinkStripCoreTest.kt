@@ -32,9 +32,12 @@ class XXLCriticsAndThinkStripCoreTest {
 
         val ilya = cards[0]
         assertTrue(ilya.title.contains("immat0x1"))
-        assertEquals(5, ilya.assetPaths.size)
+        assertEquals(7, ilya.assetPaths.size)
+        assertTrue(ilya.assetPaths.contains("exteraroast/roast_ilya_vibecode.jpg"))
+        assertTrue(ilya.assetPaths.contains("exteraroast/roast_sandbox_xposed.jpg"))
         assertTrue(ilya.quote.contains("клодиком"))
         assertTrue(ilya.quote.contains("Значка №0 не существует"))
+        assertTrue(ilya.quote.contains("вайбкода"))
 
         val vladislav = cards[1]
         assertTrue(vladislav.title.contains("Владислав"))
@@ -42,7 +45,14 @@ class XXLCriticsAndThinkStripCoreTest {
 
         val arslan = cards[2]
         assertTrue(arslan.title.contains("unn::ars"))
-        assertEquals(listOf("exteraroast/roast_arslan_comment.png"), arslan.assetPaths)
+        assertEquals(
+            listOf(
+                "exteraroast/roast_arslan_comment.png",
+                "exteraroast/roast_arslan_tos14.jpg"
+            ),
+            arslan.assetPaths
+        )
+        assertTrue(arslan.quote.contains("ai slop"))
         assertTrue(arslan.codeSnippet!!.contains("OWNER_IDS"))
         assertTrue(arslan.codeSnippet!!.contains("when (command)"))
         assertTrue(arslan.codeSnippet!!.contains("clearApplicationUserData()"))
@@ -85,7 +95,7 @@ class XXLCriticsAndThinkStripCoreTest {
     }
 
     @Test
-    fun `all 7 proof screenshots exist in assets exteraroast`() {
+    fun `all 10 proof screenshots exist in assets exteraroast`() {
         val root = resolveRepoRoot()
         val assetsDir = File(root, "TMessagesProj/src/main/assets/exteraroast")
         val expected = listOf(
@@ -95,7 +105,10 @@ class XXLCriticsAndThinkStripCoreTest {
             "roast_ilya_claude.jpg",
             "roast_ilya_apk_ai.jpg",
             "roast_vladislav_1to1.png",
-            "roast_arslan_comment.png"
+            "roast_arslan_comment.png",
+            "roast_arslan_tos14.jpg",
+            "roast_ilya_vibecode.jpg",
+            "roast_sandbox_xposed.jpg"
         )
         for (name in expected) {
             val file = File(assetsDir, name)

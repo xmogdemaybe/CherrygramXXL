@@ -58,6 +58,9 @@
 - [`roast_devlog_lalala.png`](TMessagesProj/src/main/assets/exteraroast/roast_devlog_lalala.png)
 - [`roast_vladislav_1to1.png`](TMessagesProj/src/main/assets/exteraroast/roast_vladislav_1to1.png)
 - [`roast_arslan_comment.png`](TMessagesProj/src/main/assets/exteraroast/roast_arslan_comment.png)
+- [`roast_arslan_tos14.jpg`](TMessagesProj/src/main/assets/exteraroast/roast_arslan_tos14.jpg)
+- [`roast_ilya_vibecode.jpg`](TMessagesProj/src/main/assets/exteraroast/roast_ilya_vibecode.jpg)
+- [`roast_sandbox_xposed.jpg`](TMessagesProj/src/main/assets/exteraroast/roast_sandbox_xposed.jpg)
 
 </details>
 
